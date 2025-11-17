@@ -1,0 +1,572 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h11><!doctype html>
+<html lang="th">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบเรียน</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Sarabun', 'Noto Sans Thai', Arial, sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .post-image {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="min-h-full bg-gradient-to-br from-blue-50 to-indigo-100">
+  <div id="app" class="min-h-full"><!-- Login Page -->
+   <div id="loginPage" class="min-h-full flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md fade-in">
+     <div class="text-center mb-8">
+      <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full mx-auto mb-4 flex items-center justify-center"><span class="text-white text-2xl">📚</span>
+      </div>
+      <h1 id="siteTitle" class="text-2xl font-bold text-gray-800 mb-2"> สรุปเนื้อหา</h1>
+      <p id="welcomeMessage" class="text-gray-600">ยินดีต้อนรับสู่เว็ปไซต์</p>
+     </div>
+     <form id="loginForm" class="space-y-6">
+      <div><label for="email" class="block text-sm font-medium text-gray-700 mb-2">อีเมล</label> <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="กรอกอีเมลของคุณ">
+      </div><button type="submit" id="loginBtn" class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-3 px-4 rounded-lg font-medium hover:from-blue-600 hover:to-indigo-700 transition-all duration-200 transform hover:scale-105"> เข้าสู่ระบบ </button>
+     </form>
+    </div>
+   </div><!-- Grade Selection Page -->
+   <div id="gradePage" class="hidden min-h-full p-4">
+    <div class="max-w-4xl mx-auto">
+     <header class="bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full flex items-center justify-center"><span class="text-white text-xl">📚</span>
+        </div>
+        <div>
+         <h1 class="text-2xl font-bold text-gray-800">เลือกระดับชั้น</h1>
+         <p class="text-gray-600">เลือกระดับชั้นที่ต้องการเรียน</p>
+        </div>
+       </div><button onclick="logout()" class="text-gray-500 hover:text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-100"> ออกจากระบบ </button>
+      </div>
+     </header>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 fade-in"><button onclick="selectGrade('ม.1')" class="grade-btn bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-4xl mb-3">
+        🎓
+       </div><h3 class="text-xl font-bold text-gray-800">ม.1</h3><p class="text-gray-600 text-sm">มัธยมศึกษาปีที่ 1</p></button> <button onclick="selectGrade('ม.2')" class="grade-btn bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-4xl mb-3">
+        📖
+       </div><h3 class="text-xl font-bold text-gray-800">ม.2</h3><p class="text-gray-600 text-sm">มัธยมศึกษาปีที่ 2</p></button> <button onclick="selectGrade('ม.3')" class="grade-btn bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-4xl mb-3">
+        📝
+       </div><h3 class="text-xl font-bold text-gray-800">ม.3</h3><p class="text-gray-600 text-sm">มัธยมศึกษาปีที่ 3</p></button> <button onclick="selectGrade('ม.4')" class="grade-btn bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-4xl mb-3">
+        🔬
+       </div><h3 class="text-xl font-bold text-gray-800">ม.4</h3><p class="text-gray-600 text-sm">มัธยมศึกษาปีที่ 4</p></button> <button onclick="selectGrade('ม.5')" class="grade-btn bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-4xl mb-3">
+        🧮
+       </div><h3 class="text-xl font-bold text-gray-800">ม.5</h3><p class="text-gray-600 text-sm">มัธยมศึกษาปีที่ 5</p></button> <button onclick="selectGrade('ม.6')" class="grade-btn bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-4xl mb-3">
+        🎯
+       </div><h3 class="text-xl font-bold text-gray-800">ม.6</h3><p class="text-gray-600 text-sm">มัธยมศึกษาปีที่ 6</p></button>
+     </div>
+    </div>
+   </div><!-- Subject Selection Page -->
+   <div id="subjectPage" class="hidden min-h-full p-4">
+    <div class="max-w-4xl mx-auto">
+     <header class="bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center space-x-3"><button onclick="backToGrades()" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200"> <span class="text-gray-600">←</span> </button>
+        <div>
+         <h1 class="text-2xl font-bold text-gray-800">เลือกวิชา</h1>
+         <p class="text-gray-600" id="selectedGrade">ระดับชั้น: -</p>
+        </div>
+       </div>
+      </div>
+     </header>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in"><button onclick="selectSubject('วิทยาศาสตร์')" class="subject-btn bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-5xl mb-4">
+        🔬
+       </div><h3 class="text-xl font-bold text-gray-800 mb-2">วิทยาศาสตร์</h3><p class="text-gray-600">ฟิสิกส์ เคมี ชีววิทยา</p></button> <button onclick="selectSubject('คณิตศาสตร์')" class="subject-btn bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-5xl mb-4">
+        🧮
+       </div><h3 class="text-xl font-bold text-gray-800 mb-2">คณิตศาสตร์</h3><p class="text-gray-600">พีชคณิต เรขาคณิต แคลคูลัส</p></button> <button onclick="selectSubject('ภาษาอังกฤษ')" class="subject-btn bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+       <div class="text-5xl mb-4">
+        🇬🇧
+       </div><h3 class="text-xl font-bold text-gray-800 mb-2">ภาษาอังกฤษ</h3><p class="text-gray-600">Grammar Reading Writing</p></button>
+     </div>
+    </div>
+   </div><!-- Lesson Selection Page -->
+   <div id="lessonPage" class="hidden min-h-full p-4">
+    <div class="max-w-4xl mx-auto">
+     <header class="bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center space-x-3"><button onclick="backToSubjects()" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200"> <span class="text-gray-600">←</span> </button>
+        <div>
+         <h1 class="text-2xl font-bold text-gray-800">เลือกบทเรียน</h1>
+         <p class="text-gray-600" id="selectedSubject">วิชา: -</p>
+        </div>
+       </div>
+      </div>
+     </header>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 fade-in" id="lessonGrid"><!-- Lessons will be generated dynamically -->
+     </div>
+    </div>
+   </div><!-- Content Page -->
+   <div id="contentPage" class="hidden min-h-full p-4">
+    <div class="max-w-4xl mx-auto">
+     <header class="bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center space-x-3"><button onclick="backToLessons()" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200"> <span class="text-gray-600">←</span> </button>
+        <div>
+         <h1 class="text-xl font-bold text-gray-800" id="currentLesson">บทเรียน</h1>
+         <p class="text-gray-600" id="currentPath">เส้นทาง</p>
+        </div>
+       </div><button onclick="showPostForm()" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-2 rounded-lg font-medium hover:from-green-600 hover:to-emerald-700 transition-all duration-200"> + โพสต์เนื้อหา </button>
+      </div>
+     </header><!-- Post Form -->
+     <div id="postForm" class="hidden bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">เพิ่มเนื้อหาใหม่</h3>
+      <form id="contentForm" class="space-y-4">
+       <div><label for="postContent" class="block text-sm font-medium text-gray-700 mb-2">เนื้อหา</label> <textarea id="postContent" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="เขียนเนื้อหาที่ต้องการแชร์..."></textarea>
+       </div>
+       <div><label for="imageInput" class="block text-sm font-medium text-gray-700 mb-2">รูปภาพ (ไม่บังคับ)</label> <input type="file" id="imageInput" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        <div id="imagePreview" class="mt-3 hidden"><img id="previewImg" class="post-image"> <button type="button" onclick="removeImage()" class="mt-2 text-red-500 hover:text-red-700 text-sm">ลบรูปภาพ</button>
+        </div>
+       </div>
+       <div class="flex space-x-3"><button type="submit" id="submitPost" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:from-blue-600 hover:to-indigo-700 transition-all duration-200"> โพสต์ </button> <button type="button" onclick="hidePostForm()" class="bg-gray-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-600 transition-all duration-200"> ยกเลิก </button>
+       </div>
+      </form>
+     </div><!-- Posts Container -->
+     <div id="postsContainer" class="space-y-6">
+      <div class="text-center py-12 text-gray-500">
+       <div class="text-4xl mb-4">
+        📝
+       </div>
+       <p>ยังไม่มีเนื้อหาในบทเรียนนี้</p>
+       <p class="text-sm">คลิก "โพสต์เนื้อหา" เพื่อเพิ่มเนื้อหาใหม่</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Global variables
+        let currentUser = '';
+        let currentGrade = '';
+        let currentSubject = '';
+        let currentLesson = '';
+        let posts = [];
+        let editingPostId = null;
+
+        // Default configuration
+        const defaultConfig = {
+            site_title: "ระบบเรียนออนไลน์",
+            welcome_message: "ยินดีต้อนรับสู่ระบบเรียนออนไลน์"
+        };
+
+        // Data handler for SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                posts = data || [];
+                renderPosts();
+            }
+        };
+
+        // Element SDK configuration
+        const elementConfig = {
+            defaultConfig: defaultConfig,
+            onConfigChange: async (config) => {
+                const siteTitle = config.site_title || defaultConfig.site_title;
+                const welcomeMessage = config.welcome_message || defaultConfig.welcome_message;
+                
+                document.getElementById('siteTitle').textContent = siteTitle;
+                document.getElementById('welcomeMessage').textContent = welcomeMessage;
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["welcome_message", config.welcome_message || defaultConfig.welcome_message]
+            ])
+        };
+
+        // Initialize SDKs
+        async function initializeApp() {
+            try {
+                if (window.dataSdk) {
+                    const initResult = await window.dataSdk.init(dataHandler);
+                    if (!initResult.isOk) {
+                        console.error("Failed to initialize data SDK");
+                    }
+                }
+                
+                if (window.elementSdk) {
+                    await window.elementSdk.init(elementConfig);
+                }
+            } catch (error) {
+                console.error("Failed to initialize app:", error);
+            }
+        }
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            if (email) {
+                currentUser = email;
+                showPage('gradePage');
+            }
+        });
+
+        // Navigation functions
+        function showPage(pageId) {
+            const pages = ['loginPage', 'gradePage', 'subjectPage', 'lessonPage', 'contentPage'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function logout() {
+            currentUser = '';
+            currentGrade = '';
+            currentSubject = '';
+            currentLesson = '';
+            showPage('loginPage');
+            document.getElementById('email').value = '';
+        }
+
+        function selectGrade(grade) {
+            currentGrade = grade;
+            document.getElementById('selectedGrade').textContent = `ระดับชั้น: ${grade}`;
+            showPage('subjectPage');
+        }
+
+        function selectSubject(subject) {
+            currentSubject = subject;
+            document.getElementById('selectedSubject').textContent = `วิชา: ${subject}`;
+            generateLessons();
+            showPage('lessonPage');
+        }
+
+        function selectLesson(lesson) {
+            currentLesson = lesson;
+            document.getElementById('currentLesson').textContent = `บทที่ ${lesson}`;
+            document.getElementById('currentPath').textContent = `${currentGrade} > ${currentSubject} > บทที่ ${lesson}`;
+            showPage('contentPage');
+            renderPosts();
+        }
+
+        function backToGrades() {
+            showPage('gradePage');
+        }
+
+        function backToSubjects() {
+            showPage('subjectPage');
+        }
+
+        function backToLessons() {
+            showPage('lessonPage');
+        }
+
+        // Generate lessons dynamically
+        function generateLessons() {
+            const lessonGrid = document.getElementById('lessonGrid');
+            lessonGrid.innerHTML = '';
+            
+            for (let i = 1; i <= 10; i++) {
+                const lessonBtn = document.createElement('button');
+                lessonBtn.className = 'bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-200 transform hover:scale-105';
+                lessonBtn.onclick = () => selectLesson(i);
+                lessonBtn.innerHTML = `
+                    <div class="text-3xl mb-3">📖</div>
+                    <h3 class="text-lg font-bold text-gray-800">บทที่ ${i}</h3>
+                    <p class="text-gray-600 text-sm">${currentSubject}</p>
+                `;
+                lessonGrid.appendChild(lessonBtn);
+            }
+        }
+
+        // Post form functions
+        function showPostForm() {
+            document.getElementById('postForm').classList.remove('hidden');
+            document.getElementById('postContent').focus();
+        }
+
+        function hidePostForm() {
+            document.getElementById('postForm').classList.add('hidden');
+            document.getElementById('contentForm').reset();
+            document.getElementById('imagePreview').classList.add('hidden');
+            editingPostId = null;
+        }
+
+        // Image handling
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('imagePreview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function removeImage() {
+            document.getElementById('imageInput').value = '';
+            document.getElementById('imagePreview').classList.add('hidden');
+        }
+
+        // Post submission
+        document.getElementById('contentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitPost');
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'กำลังโพสต์...';
+            
+            const content = document.getElementById('postContent').value.trim();
+            const imageFile = document.getElementById('imageInput').files[0];
+            
+            if (!content && !imageFile) {
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'โพสต์';
+                return;
+            }
+            
+            let imageData = '';
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    imageData = e.target.result;
+                    await savePost(content, imageData);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                await savePost(content, imageData);
+            }
+        });
+
+        async function savePost(content, imageData) {
+            const postData = {
+                id: editingPostId || Date.now().toString(),
+                type: 'post',
+                grade: currentGrade,
+                subject: currentSubject,
+                lesson: currentLesson,
+                content: content,
+                image: imageData,
+                timestamp: new Date().toISOString(),
+                author: currentUser
+            };
+
+            try {
+                let result;
+                if (editingPostId) {
+                    const existingPost = posts.find(p => p.__backendId === editingPostId);
+                    if (existingPost) {
+                        result = await window.dataSdk.update({
+                            ...existingPost,
+                            content: content,
+                            image: imageData
+                        });
+                    }
+                } else {
+                    if (posts.length >= 999) {
+                        showMessage("ถึงขีดจำกัดการโพสต์แล้ว (999 โพสต์) กรุณาลบโพสต์เก่าก่อน", "error");
+                        return;
+                    }
+                    result = await window.dataSdk.create(postData);
+                }
+
+                if (result && result.isOk) {
+                    hidePostForm();
+                    showMessage(editingPostId ? "แก้ไขโพสต์สำเร็จ" : "โพสต์สำเร็จ", "success");
+                } else {
+                    showMessage("เกิดข้อผิดพลาดในการโพสต์", "error");
+                }
+            } catch (error) {
+                showMessage("เกิดข้อผิดพลาดในการโพสต์", "error");
+            } finally {
+                const submitBtn = document.getElementById('submitPost');
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'โพสต์';
+            }
+        }
+
+        // Render posts
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            const filteredPosts = posts.filter(post => 
+                post.grade === currentGrade && 
+                post.subject === currentSubject && 
+                post.lesson === currentLesson
+            );
+
+            if (filteredPosts.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <div class="text-4xl mb-4">📝</div>
+                        <p>ยังไม่มีเนื้อหาในบทเรียนนี้</p>
+                        <p class="text-sm">คลิก "โพสต์เนื้อหา" เพื่อเพิ่มเนื้อหาใหม่</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredPosts
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+                .map(post => `
+                    <div class="bg-white rounded-2xl shadow-lg p-6 fade-in">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full flex items-center justify-center">
+                                    <span class="text-white text-sm">👤</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">${post.author}</p>
+                                    <p class="text-sm text-gray-500">${new Date(post.timestamp).toLocaleString('th-TH')}</p>
+                                </div>
+                            </div>
+                            ${post.author === currentUser ? `
+                                <div class="flex space-x-2">
+                                    <button onclick="editPost('${post.__backendId}')" class="text-blue-500 hover:text-blue-700 text-sm px-3 py-1 rounded hover:bg-blue-50">
+                                        แก้ไข
+                                    </button>
+                                    <button onclick="deletePost('${post.__backendId}')" class="text-red-500 hover:text-red-700 text-sm px-3 py-1 rounded hover:bg-red-50">
+                                        ลบ
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        ${post.content ? `<p class="text-gray-800 mb-4 whitespace-pre-wrap">${post.content}</p>` : ''}
+                        
+                        ${post.image ? `
+                            <div class="mb-4">
+                                <img src="${post.image}" alt="รูปภาพโพสต์" class="post-image">
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+        }
+
+        // Edit post
+        function editPost(postId) {
+            const post = posts.find(p => p.__backendId === postId);
+            if (post && post.author === currentUser) {
+                editingPostId = postId;
+                document.getElementById('postContent').value = post.content || '';
+                
+                if (post.image) {
+                    document.getElementById('previewImg').src = post.image;
+                    document.getElementById('imagePreview').classList.remove('hidden');
+                }
+                
+                showPostForm();
+                document.getElementById('submitPost').textContent = 'บันทึกการแก้ไข';
+            }
+        }
+
+        // Delete post
+        async function deletePost(postId) {
+            const post = posts.find(p => p.__backendId === postId);
+            if (post && post.author === currentUser) {
+                if (await confirmDelete()) {
+                    try {
+                        const result = await window.dataSdk.delete(post);
+                        if (result && result.isOk) {
+                            showMessage("ลบโพสต์สำเร็จ", "success");
+                        } else {
+                            showMessage("เกิดข้อผิดพลาดในการลบโพสต์", "error");
+                        }
+                    } catch (error) {
+                        showMessage("เกิดข้อผิดพลาดในการลบโพสต์", "error");
+                    }
+                }
+            }
+        }
+
+        // Confirm delete with inline UI
+        async function confirmDelete() {
+            return new Promise((resolve) => {
+                const overlay = document.createElement('div');
+                overlay.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                overlay.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 max-w-sm mx-4">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">ยืนยันการลบ</h3>
+                        <p class="text-gray-600 mb-6">คุณต้องการลบโพสต์นี้หรือไม่?</p>
+                        <div class="flex space-x-3">
+                            <button id="confirmBtn" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 flex-1">
+                                ลบ
+                            </button>
+                            <button id="cancelBtn" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 flex-1">
+                                ยกเลิก
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(overlay);
+                
+                overlay.querySelector('#confirmBtn').onclick = () => {
+                    document.body.removeChild(overlay);
+                    resolve(true);
+                };
+                
+                overlay.querySelector('#cancelBtn').onclick = () => {
+                    document.body.removeChild(overlay);
+                    resolve(false);
+                };
+            });
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-white z-50 ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                if (document.body.contains(messageDiv)) {
+                    document.body.removeChild(messageDiv);
+                }
+            }, 3000);
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99e55276b763a1bd',t:'MTc2MzExMDg2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html></h11>
+</body>
+</html>
